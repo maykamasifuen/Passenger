@@ -24,21 +24,21 @@ function distanceM(a: LatLng, b: LatLng): number {
 /** Inject pulsing animation CSS once into the document */
 function ensurePulseCss() {
   if (typeof document === "undefined") return;
-  if (document.getElementById("pasakja-pulse-css")) return;
+  if (document.getElementById("passengers-pulse-css")) return;
   const style = document.createElement("style");
-  style.id = "pasakja-pulse-css";
+  style.id = "passengers-pulse-css";
   style.textContent = `
-    @keyframes pasakja-ping {
+    @keyframes passengers-ping {
       0%   { transform: scale(1); opacity: 0.6; }
       70%  { transform: scale(2.2); opacity: 0; }
       100% { transform: scale(2.2); opacity: 0; }
     }
-    .pasakja-driver-halo {
+    .passengers-driver-halo {
       position: absolute; inset: 0; border-radius: 50%;
       background: rgba(37,99,235,0.35);
-      animation: pasakja-ping 2s cubic-bezier(0,0,0.2,1) infinite;
+      animation: passengers-ping 2s cubic-bezier(0,0,0.2,1) infinite;
     }
-    .pasakja-driver-dot {
+    .passengers-driver-dot {
       position: absolute; inset: 5px; border-radius: 50%;
       background: #2563EB; border: 2px solid #fff;
       box-shadow: 0 0 0 2px rgba(37,99,235,0.4);
@@ -176,8 +176,8 @@ export function LiveTrackingMap({
       const icon = L.divIcon({
         className: "",
         html: `<div style="position:relative;width:24px;height:24px;">
-          <div class="pasakja-driver-halo"></div>
-          <div class="pasakja-driver-dot"></div>
+          <div class="passengers-driver-halo"></div>
+          <div class="passengers-driver-dot"></div>
         </div>`,
         iconSize: [24, 24],
         iconAnchor: [12, 12],

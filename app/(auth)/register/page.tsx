@@ -100,7 +100,7 @@ function RegisterForm() {
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2 text-primary hover:opacity-80 transition-opacity">
             <Car className="h-8 w-8" />
-            <span className="text-2xl font-bold">Pasakja</span>
+            <span className="text-2xl font-bold">Passengers</span>
           </Link>
           <p className="text-muted-foreground mt-2 text-sm">
             Community Transportation System
@@ -110,7 +110,7 @@ function RegisterForm() {
         <Card>
           <CardHeader>
             <CardTitle className="text-2xl">Create an account</CardTitle>
-            <CardDescription>Join Pasakja to book or offer rides</CardDescription>
+            <CardDescription>Join Passengers to book or offer rides</CardDescription>
           </CardHeader>
           <CardContent>
             <Tabs value={role} onValueChange={(v) => setRole(v as "PASSENGER" | "DRIVER")}>

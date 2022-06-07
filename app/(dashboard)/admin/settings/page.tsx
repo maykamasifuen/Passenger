@@ -21,7 +21,7 @@ export default function AdminSettingsPage() {
           <CardContent className="space-y-3 text-sm">
             <div className="flex justify-between items-center">
               <span className="text-muted-foreground">System Name</span>
-              <span className="font-medium">Pasakja</span>
+              <span className="font-medium">Passengers</span>
             </div>
             <div className="flex justify-between items-center">
               <span className="text-muted-foreground">Version</span>

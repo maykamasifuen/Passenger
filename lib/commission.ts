@@ -1,5 +1,5 @@
 /**
- * Pasakja platform commission — added on top of the trip fare (passenger pays).
+ * Passengers platform commission — added on top of the trip fare (passenger pays).
  * The driver receives the full base trip fare; the platform fee is not deducted.
  */
 export const PLATFORM_COMMISSION_RATE = 0.15;

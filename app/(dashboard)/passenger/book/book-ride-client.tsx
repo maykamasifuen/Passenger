@@ -280,7 +280,7 @@ export function BookRideClient() {
       }
 
       if (paymentMethod === "ONLINE") {
-        await handleGcashCheckout(pickupAddress, dropoffAddress);
+        await handleYapeCheckout(pickupAddress, dropoffAddress);
       } else {
         await handleCashBooking(pickupAddress, dropoffAddress);
       }
@@ -319,7 +319,7 @@ export function BookRideClient() {
     router.push("/passenger/trips");
   }
 
-  async function handleGcashCheckout(pickupAddress: string, dropoffAddress: string) {
+  async function handleYapeCheckout(pickupAddress: string, dropoffAddress: string) {
     if (estimateError) {
       toast.error(estimateError);
       return;
@@ -329,7 +329,7 @@ export function BookRideClient() {
       return;
     }
 
-    const checkoutRes = await fetch("/api/paymongo/checkout", {
+    const checkoutRes = await fetch("/api/culqi/checkout", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -358,9 +358,9 @@ export function BookRideClient() {
       clientKey: string;
     };
 
-    toast.info("Redirecting to GCash...");
+    toast.info("Redirecting to Yape...");
 
-    const attachRes = await fetch("/api/paymongo/attach", {
+    const attachRes = await fetch("/api/culqi/attach", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ paymentIntentId, clientKey }),
@@ -368,7 +368,7 @@ export function BookRideClient() {
 
     const attachData = await attachRes.json();
     if (!attachRes.ok || !attachData.redirectUrl) {
-      toast.error("Failed to start GCash payment. Please try again.");
+      toast.error("Failed to start Yape payment. Please try again.");
       return;
     }
 
@@ -552,7 +552,7 @@ export function BookRideClient() {
                 <div className="grid grid-cols-2 gap-3">
                   {([
                     { value: "CASH" as const, label: "Cash", icon: Banknote },
-                    { value: "ONLINE" as const, label: "GCash", icon: Smartphone },
+                    { value: "ONLINE" as const, label: "Yape", icon: Smartphone },
                   ]).map(({ value, label, icon: Icon }) => (
                     <button
                       key={value}
@@ -575,7 +575,7 @@ export function BookRideClient() {
                 </div>
                 {paymentMethod === "ONLINE" && (
                   <p className="text-xs text-muted-foreground mt-3">
-                    You will be redirected to GCash to complete payment before the ride is confirmed.
+                    You will be redirected to Yape to complete payment before the ride is confirmed.
                   </p>
                 )}
               </CardContent>
@@ -643,7 +643,7 @@ export function BookRideClient() {
                     <p className="text-xs text-muted-foreground">
                       ~{fareEstimate.distanceKm.toFixed(1)} km from pickup to destination &middot;{" "}
                       {paymentMethod === "ONLINE"
-                        ? "Charged via GCash before ride"
+                        ? "Charged via Yape before ride"
                         : "Pay cash to driver after ride"}
                     </p>
                     {fareEstimate.zoneName && (
@@ -666,7 +666,7 @@ export function BookRideClient() {
                   {paymentMethod === "ONLINE" ? "Processing..." : "Booking..."}
                 </>
               ) : paymentMethod === "ONLINE" ? (
-                "Pay with GCash & Book"
+                "Pay with Yape & Book"
               ) : (
                 "Confirm Booking"
               )}

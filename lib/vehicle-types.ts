@@ -1,4 +1,4 @@
-/** The three allowed vehicle types in the Pasakja system. */
+/** The three allowed vehicle types in the Passengers system. */
 export const VEHICLE_TYPES = ["Tricycle", "Habal-habal", "Bao-bao"] as const;
 
 export type VehicleType = (typeof VEHICLE_TYPES)[number];

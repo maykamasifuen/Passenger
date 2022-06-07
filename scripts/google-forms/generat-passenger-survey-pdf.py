@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a print-ready PDF matching create-pasakja-passenger-survey.gs."""
+"""Generate a print-ready PDF matching create-passenger-survey.gs."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from reportlab.platypus import (
     TableStyle,
 )
 
-OUTPUT = Path(__file__).with_name("pasakja-passenger-survey.pdf")
+OUTPUT = Path(__file__).with_name("passengers-passenger-survey.pdf")
 
 AGE_CHOICES = [
     "Under 18",
@@ -55,8 +55,8 @@ MANUAL_SECTION = {
             "Ang manwal nga pag-book sa ride makasamok sa pag-verify sa drayber o pagpaambit sa detalye sa biyahe alang sa kaluwasan.",
         ),
         (
-            "My area needs a digital ride-booking system like Pasakja instead of depending only on manual methods.",
-            "Ang among dapit nanginahanglan og digital nga sistema sa pag-book og ride sama sa Pasakja imbes nga manwal nga paagi lang.",
+            "My area needs a digital ride-booking system like Passengers instead of depending only on manual methods.",
+            "Ang among dapit nanginahanglan og digital nga sistema sa pag-book og ride sama sa Passengers imbes nga manwal nga paagi lang.",
         ),
         (
             "Overall, the current situation — without a reliable digital ride system — is not good enough for passengers like me.",
@@ -65,16 +65,16 @@ MANUAL_SECTION = {
     ],
 }
 
-PASAKJA_SECTION = {
-    "title": "Pasakja app experience / Kasinatian sa Pasakja",
+PASSENGERS_SECTION = {
+    "title": "Passengers app experience / Kasinatian sa Passengers",
     "help": (
-        "Rate your experience using the Pasakja app.\n"
-        "I-rate ang imong kasinatian sa paggamit sa Pasakja."
+        "Rate your experience using the Passengers app.\n"
+        "I-rate ang imong kasinatian sa paggamit sa Passengers."
     ),
     "statements": [
         (
-            "Booking a ride in Pasakja was quick and easy.",
-            "Sayon ug paspas ang pag-book og ride sa Pasakja.",
+            "Booking a ride in Passengers was quick and easy.",
+            "Sayon ug paspas ang pag-book og ride sa Passengers.",
         ),
         (
             "The app screens were easy to understand.",
@@ -105,20 +105,20 @@ PASAKJA_SECTION = {
             "Tukma ug kapuslanon ang mga notification (hangyo, pagdawat, pag-abot).",
         ),
         (
-            "I felt safe enough using Pasakja for transportation.",
-            "Luwas gihapon ko sa paggamit sa Pasakja para sa transportasyon.",
+            "I felt safe enough using Passengers for transportation.",
+            "Luwas gihapon ko sa paggamit sa Passengers para sa transportasyon.",
         ),
         (
-            "Pasakja felt more convenient than non-app ways (street hail / text / social media).",
-            "Mas praktikal ang Pasakja kaysa sa paagi nga walay app (kuyog sa dalan / text / social media).",
+            "Passengers felt more convenient than non-app ways (street hail / text / social media).",
+            "Mas praktikal ang Passengers kaysa sa paagi nga walay app (kuyog sa dalan / text / social media).",
         ),
         (
-            "I would use Pasakja again if it were available when I need a ride.",
-            "Gamiton nako pag-usab ang Pasakja kung anaa kini kung nanginahanglan ko og ride.",
+            "I would use Passengers again if it were available when I need a ride.",
+            "Gamiton nako pag-usab ang Passengers kung anaa kini kung nanginahanglan ko og ride.",
         ),
         (
-            "Overall, I am satisfied with Pasakja as a digital ride-booking system.",
-            "Kinatibuk-an, kontento ko sa Pasakja isip digital nga sistema sa pag-book og ride.",
+            "Overall, I am satisfied with Passengers as a digital ride-booking system.",
+            "Kinatibuk-an, kontento ko sa Passengers isip digital nga sistema sa pag-book og ride.",
         ),
     ],
 }
@@ -302,7 +302,7 @@ def add_footer(canvas, doc) -> None:
     canvas.drawString(
         doc.leftMargin,
         1.0 * cm,
-        "Pasakja passenger survey — print version (matches Google Form script)",
+        "Passengers passenger survey — print version (matches Google Form script)",
     )
     canvas.drawRightString(
         A4[0] - doc.rightMargin,
@@ -321,12 +321,12 @@ def main() -> None:
         rightMargin=1.6 * cm,
         topMargin=1.5 * cm,
         bottomMargin=1.6 * cm,
-        title="Pasakja Passenger Survey",
-        author="Pasakja",
+        title="Passengers Passenger Survey",
+        author="Passengers",
     )
 
     story: list = [
-        Paragraph("Pasakja — Passenger survey (Chapter 5)", styles["title"]),
+        Paragraph("Passengers — Passenger survey (Chapter 5)", styles["title"]),
         Paragraph(
             "Research survey (~3 minutes). Rate how much you agree (1–5).<br/>"
             "Survey para sa panukiduki (~3 minutos). Rate kung unsa ka mouyon (1–5).",
@@ -358,8 +358,8 @@ def main() -> None:
     manual_flow, next_number = section_block(MANUAL_SECTION, styles, next_number)
     story.extend(manual_flow)
     story.append(Spacer(1, 0.15 * cm))
-    pasakja_flow, _ = section_block(PASAKJA_SECTION, styles, next_number)
-    story.extend(pasakja_flow)
+    passengers_flow, _ = section_block(PASSENGERS_SECTION, styles, next_number)
+    story.extend(passengers_flow)
     story.append(Spacer(1, 0.35 * cm))
     story.append(
         Paragraph(

@@ -48,9 +48,9 @@ const features = [
   },
   {
     icon: CreditCard,
-    title: "Cash & GCash",
+    title: "Cash & Yape",
     description:
-      "Pay cash after the ride or use GCash online checkout via PayMongo (test mode for demos).",
+      "Pay cash after the ride or use Yape online checkout via Culqi (test mode for demos).",
   },
   {
     icon: AlertTriangle,
@@ -82,7 +82,7 @@ export default function LandingPage() {
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-2">
               <Car className="h-7 w-7 text-primary" />
-              <span className="text-xl font-bold text-primary">Pasakja</span>
+              <span className="text-xl font-bold text-primary">Passengers</span>
             </div>
             <div className="flex items-center gap-3">
               <Link href="/login">
@@ -115,7 +115,7 @@ export default function LandingPage() {
               </h1>
               <p className="text-lg md:text-xl text-foreground/80 dark:text-foreground/75 mb-8 max-w-2xl mx-auto">
                 Book rides on an interactive map, track your driver live, and pay with
-                cash or GCash—built for Socorro&apos;s tricycles, Habal-habal, and
+                cash or Yape—built for Socorro&apos;s tricycles, Habal-habal, and
                 Bao-bao operators.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -130,7 +130,7 @@ export default function LandingPage() {
                     variant="outline"
                     className="w-full sm:w-auto gap-2 border-primary/30 text-foreground/90 hover:bg-primary/10"
                   >
-                    <Car className="h-4 w-4" /> Drive with Pasakja
+                    <Car className="h-4 w-4" /> Drive with Passengers
                   </Button>
                 </Link>
               </div>
@@ -208,7 +208,7 @@ export default function LandingPage() {
                 step: "3",
                 title: "Track & Pay",
                 description:
-                  "Watch live driver GPS on your trip, pay cash or GCash, then rate your driver when done.",
+                  "Watch live driver GPS on your trip, pay cash or Yape, then rate your driver when done.",
               },
             ].map((item) => (
               <div key={item.step} className="text-center">
@@ -246,7 +246,7 @@ export default function LandingPage() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
               <Car className="h-5 w-5 text-primary" />
-              <span className="font-bold text-primary">Pasakja</span>
+              <span className="font-bold text-primary">Passengers</span>
             </div>
             <p className="text-sm text-muted-foreground text-center">
               A Web-Based Community Transportation Booking & Dispatching System

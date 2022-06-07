@@ -86,30 +86,30 @@ export function TripMap({
     if (!L) return;
 
     type AugMap = {
-      __pasakja_pickup?: Leaflet.Layer;
-      __pasakja_destination?: Leaflet.Layer;
-      __pasakja_driver?: Leaflet.Layer;
-      __pasakja_passenger?: Leaflet.Layer;
-      __pasakja_route?: Leaflet.Layer;
+      __passengers_pickup?: Leaflet.Layer;
+      __passengers_destination?: Leaflet.Layer;
+      __passengers_driver?: Leaflet.Layer;
+      __passengers_passenger?: Leaflet.Layer;
+      __passengers_route?: Leaflet.Layer;
     };
     const am = map as unknown as AugMap;
 
-    if (am.__pasakja_pickup) map.removeLayer(am.__pasakja_pickup);
-    if (am.__pasakja_destination) map.removeLayer(am.__pasakja_destination);
-    if (am.__pasakja_route) map.removeLayer(am.__pasakja_route);
-    if (am.__pasakja_driver) map.removeLayer(am.__pasakja_driver);
-    if (am.__pasakja_passenger) map.removeLayer(am.__pasakja_passenger);
+    if (am.__passengers_pickup) map.removeLayer(am.__passengers_pickup);
+    if (am.__passengers_destination) map.removeLayer(am.__passengers_destination);
+    if (am.__passengers_route) map.removeLayer(am.__passengers_route);
+    if (am.__passengers_driver) map.removeLayer(am.__passengers_driver);
+    if (am.__passengers_passenger) map.removeLayer(am.__passengers_passenger);
 
-    am.__pasakja_pickup = L.circleMarker([pickup.lat, pickup.lng], {
+    am.__passengers_pickup = L.circleMarker([pickup.lat, pickup.lng], {
       color: "#14B8A6", fillColor: "#14B8A6", fillOpacity: 0.85, radius: 9, weight: 2,
     }).bindTooltip("Pickup").addTo(map);
 
-    am.__pasakja_destination = L.circleMarker([destination.lat, destination.lng], {
+    am.__passengers_destination = L.circleMarker([destination.lat, destination.lng], {
       color: "#2563EB", fillColor: "#2563EB", fillOpacity: 0.85, radius: 9, weight: 2,
     }).bindTooltip("Destination").addTo(map);
 
     // Straight-line fallback while async route is loading
-    am.__pasakja_route = L.polyline(
+    am.__passengers_route = L.polyline(
       [[pickup.lat, pickup.lng], [destination.lat, destination.lng]],
       { color: "#2563EB", weight: 4, opacity: 0.35 }
     ).addTo(map);
@@ -141,10 +141,10 @@ export function TripMap({
     const L = leafletModuleRef.current;
     if (!L) return;
 
-    type AugMap = { __pasakja_route?: Leaflet.Layer };
+    type AugMap = { __passengers_route?: Leaflet.Layer };
     const am = map as unknown as AugMap;
-    if (am.__pasakja_route) map.removeLayer(am.__pasakja_route);
-    am.__pasakja_route = L.polyline(
+    if (am.__passengers_route) map.removeLayer(am.__passengers_route);
+    am.__passengers_route = L.polyline(
       route.map((p) => [p.lat, p.lng]),
       { color: "#2563EB", weight: 5, opacity: 0.85 }
     ).addTo(map);
@@ -235,11 +235,11 @@ export function TripMap({
     const L = leafletModuleRef.current;
     if (!L) return;
 
-    type AugMap = { __pasakja_driver?: Leaflet.Layer };
+    type AugMap = { __passengers_driver?: Leaflet.Layer };
     const am = map as unknown as AugMap;
-    if (am.__pasakja_driver) map.removeLayer(am.__pasakja_driver);
+    if (am.__passengers_driver) map.removeLayer(am.__passengers_driver);
 
-    am.__pasakja_driver = L.circleMarker([driverPos.lat, driverPos.lng], {
+    am.__passengers_driver = L.circleMarker([driverPos.lat, driverPos.lng], {
       color: "#A855F7", fillColor: "#A855F7", fillOpacity: 0.9, radius: 8, weight: 2,
     }).bindTooltip("You").addTo(map);
   }, [driverPos]);
@@ -251,13 +251,13 @@ export function TripMap({
     const L = leafletModuleRef.current;
     if (!L) return;
 
-    type AugMap = { __pasakja_passenger?: Leaflet.Layer };
+    type AugMap = { __passengers_passenger?: Leaflet.Layer };
     const am = map as unknown as AugMap;
-    if (am.__pasakja_passenger) map.removeLayer(am.__pasakja_passenger);
+    if (am.__passengers_passenger) map.removeLayer(am.__passengers_passenger);
 
     if (!passengerPos) return;
 
-    am.__pasakja_passenger = L.circleMarker([passengerPos.lat, passengerPos.lng], {
+    am.__passengers_passenger = L.circleMarker([passengerPos.lat, passengerPos.lng], {
       color: "#F59E0B", fillColor: "#F59E0B", fillOpacity: 0.9, radius: 8, weight: 2,
     }).bindTooltip("Passenger").addTo(map);
   }, [passengerPos]);

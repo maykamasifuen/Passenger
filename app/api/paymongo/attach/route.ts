@@ -1,6 +1,6 @@
 import { auth } from "@/auth";
 import { NextRequest, NextResponse } from "next/server";
-import { paymongoRequest } from "@/lib/paymongo";
+import { culqiRequest } from "@/lib/culqi";
 
 interface AttachResponse {
   data: {
@@ -37,21 +37,21 @@ export async function POST(req: NextRequest) {
     const origin = req.nextUrl.origin;
     const returnUrl = `${origin}/passenger/payment/return?pi=${paymentIntentId}`;
 
-    const pmRes = await paymongoRequest<{ data: { id: string } }>(
+    const pmRes = await culqiRequest<{ data: { id: string } }>(
       "/payment_methods",
       {
         method: "POST",
         body: {
           data: {
             attributes: {
-              type: "gcash",
+              type: "yape",
             },
           },
         },
       },
     );
 
-    const attachRes = await paymongoRequest<AttachResponse>(
+    const attachRes = await culqiRequest<AttachResponse>(
       `/payment_intents/${paymentIntentId}/attach`,
       {
         method: "POST",
@@ -75,7 +75,7 @@ export async function POST(req: NextRequest) {
       redirectUrl,
     });
   } catch (error) {
-    console.error("PayMongo attach error:", error);
+    console.error("Culqi attach error:", error);
     return NextResponse.json(
       { error: "Failed to attach payment method" },
       { status: 500 },

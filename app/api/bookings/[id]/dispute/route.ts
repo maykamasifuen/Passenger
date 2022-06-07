@@ -1,13 +1,13 @@
 import { auth } from "@/auth";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getPaymentIdFromIntent, issueRefund } from "@/lib/paymongo";
+import { getPaymentIdFromIntent, issueRefund } from "@/lib/culqi";
 
 const DISPUTE_WINDOW_MS = 2 * 60 * 60 * 1000; // 2-hour window after completion
 
 /**
  * POST /api/bookings/[id]/dispute
- * Passenger requests a refund for a completed GCash booking.
+ * Passenger requests a refund for a completed Yape booking.
  * Body: { reason: string }
  */
 export async function POST(
@@ -44,7 +44,7 @@ export async function POST(
   }
   if (booking.paymentMethod !== "ONLINE" || booking.paymentStatus !== "PAID") {
     return NextResponse.json(
-      { error: "Only paid GCash bookings can be disputed" },
+      { error: "Only paid Yape bookings can be disputed" },
       { status: 400 },
     );
   }
@@ -120,15 +120,15 @@ export async function PATCH(
     return NextResponse.json({ success: true, action: "denied" });
   }
 
-  // Approve: issue PayMongo refund
-  if (!booking.paymongoPaymentIntentId) {
+  // Approve: issue Culqi refund
+  if (!booking.culqiPaymentIntentId) {
     return NextResponse.json({ error: "No payment intent found" }, { status: 400 });
   }
 
   try {
-    const payId = await getPaymentIdFromIntent(booking.paymongoPaymentIntentId);
+    const payId = await getPaymentIdFromIntent(booking.culqiPaymentIntentId);
     if (!payId) {
-      return NextResponse.json({ error: "Could not find PayMongo payment to refund" }, { status: 400 });
+      return NextResponse.json({ error: "Could not find Culqi payment to refund" }, { status: 400 });
     }
 
     const amountCentavos = Math.round(Number(booking.fare ?? booking.quotedFare ?? 0) * 100);
@@ -150,6 +150,6 @@ export async function PATCH(
     return NextResponse.json({ success: true, action: "refunded", refundId: refund.data.id });
   } catch (err) {
     console.error("Refund error:", err);
-    return NextResponse.json({ error: "PayMongo refund failed. Try again or issue manually." }, { status: 500 });
+    return NextResponse.json({ error: "Culqi refund failed. Try again or issue manually." }, { status: 500 });
   }
 }

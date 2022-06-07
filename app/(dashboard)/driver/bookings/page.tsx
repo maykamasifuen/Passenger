@@ -115,7 +115,7 @@ function PendingBookingCard({
                 </span>
               ) : (
                 <span className="flex items-center gap-1">
-                  <CreditCard className="h-3 w-3" /> GCash
+                  <CreditCard className="h-3 w-3" /> Yape
                 </span>
               )}
             </div>
@@ -275,7 +275,7 @@ export default async function DriverBookingsPage() {
                           </span>
                         ) : (
                           <span className="flex items-center gap-1">
-                            <CreditCard className="h-3 w-3" /> GCash
+                            <CreditCard className="h-3 w-3" /> Yape
                           </span>
                         )}
                         {booking.passenger.user.phone && (

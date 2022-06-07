@@ -86,7 +86,7 @@ export default async function DriverReportPage({
           <div className="border rounded-xl p-6 space-y-1">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-xl font-bold">Pasakja Transportation System</p>
+                <p className="text-xl font-bold">Passengers Transportation System</p>
                 <p className="text-muted-foreground text-sm">Driver Earnings Report</p>
                 <p className="text-xs text-muted-foreground">
                   Generated: {formatPh(now, "MMMM d, yyyy h:mm a")}
@@ -193,7 +193,7 @@ export default async function DriverReportPage({
           </div>
 
           <p className="text-xs text-muted-foreground text-center pb-2">
-            Pasakja: A Web-Based Community Transportation Booking & Dispatching System ·
+            Passengers: A Web-Based Community Transportation Booking & Dispatching System ·
             Socorro, Surigao del Norte
           </p>
         </div>

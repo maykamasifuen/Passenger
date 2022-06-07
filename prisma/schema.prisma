@@ -29,7 +29,7 @@ enum RemittanceStatus {
 enum DisputeStatus {
   NONE       // no dispute
   REQUESTED  // passenger requested a refund
-  REFUNDED   // admin approved and PayMongo refund issued
+  REFUNDED   // admin approved and Culqi refund issued
   DENIED     // admin denied the request
 }
 
@@ -219,15 +219,15 @@ model Booking {
   quotedFare     Decimal?      @db.Decimal(10, 2)
   paymentMethod  PaymentMethod @default(CASH)
   paymentStatus  PaymentStatus @default(UNPAID)
-  paymongoPaymentIntentId String?
+  culqiPaymentIntentId String?
   isShared           Boolean       @default(false)
   requestedDriverId  String?       // passenger's preferred driver; nil = open to all
   notes              String?
-  // Passenger dispute / refund tracking (GCash bookings only)
+  // Passenger dispute / refund tracking (Yape bookings only)
   disputeStatus  DisputeStatus @default(NONE)
   disputeReason  String?
   disputeAt      DateTime?
-  refundId       String?       // PayMongo refund ID once issued
+  refundId       String?       // Culqi refund ID once issued
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
 
@@ -272,7 +272,7 @@ model Earning {
   driver      Driver   @relation(fields: [driverId], references: [id])
   bookingId   String?
   amount      Decimal  @db.Decimal(10, 2)          // Driver net payout
-  platformFee Decimal  @default(0) @db.Decimal(10, 2) // Pasakja platform cut
+  platformFee Decimal  @default(0) @db.Decimal(10, 2) // Passengers platform cut
   date        DateTime @default(now())
 
   @@index([driverId])

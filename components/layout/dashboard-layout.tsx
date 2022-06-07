@@ -178,7 +178,7 @@ export function DashboardLayout({
         <div className="p-4 border-b">
           <Link href="/" className="flex items-center gap-2 text-primary">
             <Car className="h-6 w-6" />
-            <span className="font-bold text-lg">Pasakja</span>
+            <span className="font-bold text-lg">Passengers</span>
           </Link>
           <p className="text-xs text-muted-foreground mt-1">{displayTitle}</p>
         </div>
@@ -222,7 +222,7 @@ export function DashboardLayout({
               <div className="p-4 border-b">
                 <Link href="/" className="flex items-center gap-2 text-primary">
                   <Car className="h-6 w-6" />
-                  <span className="font-bold text-lg">Pasakja</span>
+                  <span className="font-bold text-lg">Passengers</span>
                 </Link>
               </div>
               <NavContent

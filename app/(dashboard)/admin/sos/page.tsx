@@ -41,7 +41,7 @@ export default async function AdminSosPage() {
           )}
         </div>
         <p className="text-muted-foreground mb-4">
-          GCash trip refund requests from passengers. Review and approve or deny.
+          Yape trip refund requests from passengers. Review and approve or deny.
         </p>
 
         {disputes.length === 0 ? (

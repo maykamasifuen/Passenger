@@ -3,7 +3,7 @@ import { createHmac } from "crypto";
 import { prisma } from "@/lib/prisma";
 
 function verifySignature(rawBody: string, signatureHeader: string): boolean {
-  const secret = process.env.PAYMONGO_WEBHOOK_SECRET;
+  const secret = process.env.CULQI_WEBHOOK_SECRET;
   if (!secret) return true; // skip verification if no secret configured (dev convenience)
 
   const parts = signatureHeader.split(",");
@@ -26,7 +26,7 @@ function verifySignature(rawBody: string, signatureHeader: string): boolean {
 export async function POST(req: NextRequest) {
   try {
     const rawBody = await req.text();
-    const signature = req.headers.get("paymongo-signature") ?? "";
+    const signature = req.headers.get("culqi-signature") ?? "";
 
     if (!verifySignature(rawBody, signature)) {
       return NextResponse.json(
@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
       }
 
       const booking = await prisma.booking.findFirst({
-        where: { paymongoPaymentIntentId: piId },
+        where: { culqiPaymentIntentId: piId },
       });
 
       if (booking && booking.paymentStatus !== "PAID") {
@@ -75,7 +75,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ received: true });
   } catch (error) {
-    console.error("PayMongo webhook error:", error);
+    console.error("Culqi webhook error:", error);
     return NextResponse.json({ received: true }, { status: 200 });
   }
 }

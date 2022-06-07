@@ -1,10 +1,10 @@
 /**
- * Pasakja passenger survey — creates a Google Form via Apps Script.
+ * Passengers passenger survey — creates a Google Form via Apps Script.
  *
  * HOW TO RUN (once):
  * 1. Open https://script.google.com/home
  * 2. New project → paste this entire file as Code.gs (replace default code).
- * 3. Save. Run `createPasakjaPassengerSurvey` (Run ▶). Authorize when prompted.
+ * 3. Save. Run `createPassengersPassengerSurvey` (Run ▶). Authorize when prompted.
  * 4. View → Execution log (or Extensions → Apps Script execution log) for URLs,
  *    or check https://docs.google.com/forms → the new form appears in Drive.
  *
@@ -23,17 +23,17 @@ function manualDemandStatements_() {
       'Kung walay digital nga sistema sa ride, dili klaro ang plite ug ruta o lisod ikompara sa wala pa koy sakay.',
     'Relying on manual ride booking makes it harder to verify drivers or share trip details for safety.\n' +
       'Ang manwal nga pag-book sa ride makasamok sa pag-verify sa drayber o pagpaambit sa detalye sa biyahe alang sa kaluwasan.',
-    'My area needs a digital ride-booking system like Pasakja instead of depending only on manual methods.\n' +
-      'Ang among dapit nanginahanglan og digital nga sistema sa pag-book og ride sama sa Pasakja imbes nga manwal nga paagi lang.',
+    'My area needs a digital ride-booking system like Passengers instead of depending only on manual methods.\n' +
+      'Ang among dapit nanginahanglan og digital nga sistema sa pag-book og ride sama sa Passengers imbes nga manwal nga paagi lang.',
     'Overall, the current situation — without a reliable digital ride system — is not good enough for passengers like me.\n' +
       'Kinatibuk-an, ang kahimtang karon nga walay kasaligan nga digital nga sistema sa ride dili igo alang sa mga pasahero sama nako.'
   ];
 }
 
-/** Statements about the Pasakja app experience (same order as before). */
-function pasakjaExperienceStatements_() {
+/** Statements about the Passengers app experience (same order as before). */
+function passengersExperienceStatements_() {
   return [
-    'Booking a ride in Pasakja was quick and easy.\nSayon ug paspas ang pag-book og ride sa Pasakja.',
+    'Booking a ride in Passengers was quick and easy.\nSayon ug paspas ang pag-book og ride sa Passengers.',
     'The app screens were easy to understand.\nSayon sabton ang mga screen sa app.',
     'Pickup and drop-off locations on the map felt accurate (GPS).\nTukma ang pickup ug drop-off nga lokasyon sa mapa (GPS).',
     'Trip details (fare estimate, distance, or time) were clear before I confirmed.\nKlaro ang detalye sa biyahe (tantiya sa bayad, gilay-on, o oras) sa wala pa nako kumpirmahon.',
@@ -41,15 +41,15 @@ function pasakjaExperienceStatements_() {
     'The ride experience matched what the app showed (driver, route, or status).\nAng kasinatian sa biyahe parehas sa gipakita sa app (drayber, ruta, o status).',
     'Live tracking / trip updates were helpful during the ride.\nTabang ang live tracking / update sa biyahe sa panahon sa biyahe.',
     'Notifications (requests, acceptance, arrival) were timely and useful.\nTukma ug kapuslanon ang mga notification (hangyo, pagdawat, pag-abot).',
-    'I felt safe enough using Pasakja for transportation.\nLuwas gihapon ko sa paggamit sa Pasakja para sa transportasyon.',
-    'Pasakja felt more convenient than non-app ways (street hail / text / social media).\nMas praktikal ang Pasakja kaysa sa paagi nga walay app (kuyog sa dalan / text / social media).',
-    'I would use Pasakja again if it were available when I need a ride.\nGamiton nako pag-usab ang Pasakja kung anaa kini kung nanginahanglan ko og ride.',
-    'Overall, I am satisfied with Pasakja as a digital ride-booking system.\nKinatibuk-an, kontento ko sa Pasakja isip digital nga sistema sa pag-book og ride.'
+    'I felt safe enough using Passengers for transportation.\nLuwas gihapon ko sa paggamit sa Passengers para sa transportasyon.',
+    'Passengers felt more convenient than non-app ways (street hail / text / social media).\nMas praktikal ang Passengers kaysa sa paagi nga walay app (kuyog sa dalan / text / social media).',
+    'I would use Passengers again if it were available when I need a ride.\nGamiton nako pag-usab ang Passengers kung anaa kini kung nanginahanglan ko og ride.',
+    'Overall, I am satisfied with Passengers as a digital ride-booking system.\nKinatibuk-an, kontento ko sa Passengers isip digital nga sistema sa pag-book og ride.'
   ];
 }
 
-function createPasakjaPassengerSurvey() {
-  var form = FormApp.create('Pasakja — Passenger survey (Chapter 5)');
+function createPassengersPassengerSurvey() {
+  var form = FormApp.create('Passengers — Passenger survey (Chapter 5)');
 
   form.setDescription(
     'Research survey (~3 minutes). Rate how much you agree (1–5).\n\n' +
@@ -76,7 +76,7 @@ function createPasakjaPassengerSurvey() {
   var scaleHigh = '5 Strongly agree — Gayud nga mouyon ko';
 
   var manual = manualDemandStatements_();
-  var pasakja = pasakjaExperienceStatements_();
+  var passengers = passengersExperienceStatements_();
 
   form
     .addSectionHeaderItem()
@@ -97,13 +97,13 @@ function createPasakjaPassengerSurvey() {
 
   form
     .addSectionHeaderItem()
-    .setTitle('Pasakja app experience / Kasinatian sa Pasakja')
-    .setHelpText('Rate your experience using the Pasakja app.\nI-rate ang imong kasinatian sa paggamit sa Pasakja.');
+    .setTitle('Passengers app experience / Kasinatian sa Passengers')
+    .setHelpText('Rate your experience using the Passengers app.\nI-rate ang imong kasinatian sa paggamit sa Passengers.');
 
-  for (var p = 0; p < pasakja.length; p++) {
+  for (var p = 0; p < passengers.length; p++) {
     form
       .addScaleItem()
-      .setTitle(pasakja[p])
+      .setTitle(passengers[p])
       .setBounds(1, 5)
       .setLabels(scaleLow, scaleHigh)
       .setRequired(true);
@@ -114,10 +114,10 @@ function createPasakjaPassengerSurvey() {
 }
 
 /**
- * Shorter form: age + subset of manual/demand + subset of Pasakja.
+ * Shorter form: age + subset of manual/demand + subset of Passengers.
  */
-function createPasakjaPassengerSurveyShort() {
-  var form = FormApp.create('Pasakja — Passenger survey (short)');
+function createPassengersPassengerSurveyShort() {
+  var form = FormApp.create('Passengers — Passenger survey (short)');
 
   form.setDescription(
     'Short survey. Scale 1–5 — same legend as the full survey script.\n' +
@@ -136,11 +136,11 @@ function createPasakjaPassengerSurveyShort() {
   var scaleHigh = '5 Strongly agree — Gayud nga mouyon ko';
 
   var manual = manualDemandStatements_();
-  var pasakja = pasakjaExperienceStatements_();
-  var combined = manual.concat(pasakja);
+  var passengers = passengersExperienceStatements_();
+  var combined = manual.concat(passengers);
 
-  // Manual: pain, safety gap, “not good enough”. Pasakja: quick book, GPS, felt safe, use again, overall.
-  // combined index = manual (0–4) + pasakja (5–16); 13=safe, 15=use again, 16=overall.
+  // Manual: pain, safety gap, “not good enough”. Passengers: quick book, GPS, felt safe, use again, overall.
+  // combined index = manual (0–4) + passengers (5–16); 13=safe, 15=use again, 16=overall.
   var idx = [0, 2, 4, 5, 7, 13, 15, 16];
 
   for (var i = 0; i < idx.length; i++) {

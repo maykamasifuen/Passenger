@@ -47,7 +47,7 @@ export function TripsClient({
   const [disputeReason, setDisputeReason] = useState("");
   const [submittingDispute, setSubmittingDispute] = useState(false);
 
-  // Can dispute: completed GCash trip, not yet disputed, within 2-hour window
+  // Can dispute: completed Yape trip, not yet disputed, within 2-hour window
   const isWithinDisputeWindow = updatedAt
     ? Date.now() - new Date(updatedAt).getTime() < 2 * 60 * 60 * 1000
     : false;
@@ -331,7 +331,7 @@ export function TripsClient({
         </div>
       )}
 
-      {/* ── Dispute / Refund section (GCash completed trips) ── */}
+      {/* ── Dispute / Refund section (Yape completed trips) ── */}
       {canDispute && !showDispute && (
         <div className="mt-3">
           <Button
@@ -390,7 +390,7 @@ export function TripsClient({
         }`}>
           <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
           {disputeStatus === "REQUESTED" && "Dispute under review — the admin has been notified."}
-          {disputeStatus === "REFUNDED"  && "Refund approved and issued to your GCash account."}
+          {disputeStatus === "REFUNDED"  && "Refund approved and issued to your Yape account."}
           {disputeStatus === "DENIED"    && "Dispute was reviewed and denied by the admin."}
         </div>
       )}

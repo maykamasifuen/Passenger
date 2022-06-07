@@ -2,7 +2,7 @@ import { auth } from "@/auth";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { driverAmount, platformFee, passengerTotal, resolveBaseFare } from "@/lib/commission";
-import { getPaymentIdFromIntent, issueRefund } from "@/lib/paymongo";
+import { getPaymentIdFromIntent, issueRefund } from "@/lib/culqi";
 import {
   DRIVER_HAS_ACTIVE_BOOKING_MESSAGE,
   driverActiveBookingWhere,
@@ -234,14 +234,14 @@ export async function PATCH(
         if (booking.driverId) await clearDriverLocation(booking.driverId);
         await clearPassengerLocation(booking.passengerId);
 
-        // Auto-refund: GCash booking cancelled before pickup → refund immediately
+        // Auto-refund: Yape booking cancelled before pickup → refund immediately
         if (
           booking.paymentMethod === "ONLINE" &&
           booking.paymentStatus === "PAID" &&
-          booking.paymongoPaymentIntentId
+          booking.culqiPaymentIntentId
         ) {
           try {
-            const payId = await getPaymentIdFromIntent(booking.paymongoPaymentIntentId);
+            const payId = await getPaymentIdFromIntent(booking.culqiPaymentIntentId);
             if (payId) {
               const amountCentavos = Math.round(Number(booking.fare ?? booking.quotedFare ?? 0) * 100);
               if (amountCentavos > 0) {

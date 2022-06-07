@@ -101,7 +101,7 @@ export default async function AdminReportsPage() {
         <CardContent className="p-5">
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div>
-              <p className="text-sm text-muted-foreground mb-0.5">Pasakja Platform Profit — This Month</p>
+              <p className="text-sm text-muted-foreground mb-0.5">Passengers Platform Profit — This Month</p>
               <p className="text-4xl font-bold text-green-700">₱{thisMonthProfit.toFixed(2)}</p>
               <p className="text-xs text-muted-foreground mt-1">
                 From ₱{thisMonthGross.toFixed(2)} gross fares · {commissionPct}% commission rate

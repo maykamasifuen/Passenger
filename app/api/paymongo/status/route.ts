@@ -1,7 +1,7 @@
 import { auth } from "@/auth";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { retrievePaymentIntent } from "@/lib/paymongo";
+import { retrievePaymentIntent } from "@/lib/culqi";
 
 export async function GET(req: NextRequest) {
   const session = await auth();
@@ -16,7 +16,7 @@ export async function GET(req: NextRequest) {
 
   try {
     const booking = await prisma.booking.findFirst({
-      where: { paymongoPaymentIntentId: piId },
+      where: { culqiPaymentIntentId: piId },
       select: { id: true, paymentStatus: true },
     });
 
@@ -40,7 +40,7 @@ export async function GET(req: NextRequest) {
       piStatus,
     });
   } catch (error) {
-    console.error("PayMongo status error:", error);
+    console.error("Culqi status error:", error);
     return NextResponse.json(
       { error: "Failed to check payment status" },
       { status: 500 },

@@ -1,4 +1,4 @@
-# Pasakja — student tutorial (voice-over script & shot list)
+# Passengers — student tutorial (voice-over script & shot list)
 
 Use this as your narration script and **shot list** when you record a screen walkthrough. Read lines in a calm, clear pace. Pause where **[PAUSE]** appears so cuts or captions fit.
 
@@ -9,30 +9,28 @@ Use this as your narration script and **shot list** when you record a screen wal
 2. For a **clean demo**: `npm run db:cleanup` then `npm run db:seed` (restores accounts, zones, fares; clears old bookings)
 3. Have demo logins from `README.md` ready
 
-**Live demo URL:** https://pasakja.vercel.app/ (or `http://localhost:3000`)
-
 ---
 
 ## 0. Title card (0:00 – 0:20)
 
-**On screen:** Title slide or Pasakja landing page (`/`).
+**On screen:** Title slide or Passengers landing page (`/`).
 
 **Say:**
 
-> “Hello. This is a guide to **Pasakja**—our web-based **community transportation booking and dispatching system** for Socorro, Surigao del Norte.  
+> “Hello. This is a guide to **Passengers**—our web-based **community transportation booking and dispatching system** for Socorro, Surigao del Norte.  
 > I’ll show the **passenger**, **driver**, and **admin** roles and how to demo the latest features: **interactive map booking**, **live driver tracking**, and **one active ride at a time** rules. **[PAUSE]** Let’s start.”
 
 ---
 
-## 1. What Pasakja does (0:20 – 1:15)
+## 1. What Passengers does (0:20 – 1:15)
 
 **On screen:** Scroll landing page; highlight feature cards.
 
 **Say:**
 
-> “Pasakja connects **passengers**, **drivers**, and **administrators** on one platform.  
+> “Passengers connects **passengers**, **drivers**, and **administrators** on one platform.  
 > It’s built with **Next.js**, **PostgreSQL**, **Prisma**, and **NextAuth**. Booking uses a **Leaflet map** with **GPS pickup**, **destination search**, and **OSRM** route distance for **fare estimates**.  
-> Payments: **cash** or **GCash** via **PayMongo test mode**—no real money with test keys. **[PAUSE]**  
+> Payments: **cash** or **Yape** via **Culqi test mode**—no real money with test keys. **[PAUSE]**  
 > The map is locked to **Socorro**. Vehicle types include **Tricycle**, **Habal-habal**, and **Bao-bao**.”
 
 ---
@@ -44,7 +42,7 @@ Use this as your narration script and **shot list** when you record a screen wal
 **Say:**
 
 > “Developers need **Node 20+** and **PostgreSQL**. Copy **.env.example** to **.env** and set **DATABASE_URL**, **NEXTAUTH_SECRET**, and **NEXTAUTH_URL**.  
-> Add **PayMongo test keys** for GCash demos. Run **seed** for demo accounts.  
+> Add **Culqi test keys** for Yape demos. Run **seed** for demo accounts.  
 > Before a fresh defense demo, run **db:cleanup** to clear old trips, then **seed** again. **[PAUSE]**  
 > Never commit real secrets.”
 
@@ -73,10 +71,10 @@ Use this as your narration script and **shot list** when you record a screen wal
 > On the **map**, I allow **GPS** for pickup. The pin **snaps to the nearest road**—clicks off-road are rejected.  
 > I set my destination with the **place search** or by **clicking the map**. A **route line** appears and the **fare estimate** loads from **distance + zone rates**. **[PAUSE]**  
 > I can optionally pick a **nearby online driver** so the request goes to them first.  
-> I choose **Cash** or **GCash**, add notes if needed, and **Confirm Booking**. Status becomes **Pending**. **[PAUSE]**  
+> I choose **Cash** or **Yape**, add notes if needed, and **Confirm Booking**. Status becomes **Pending**. **[PAUSE]**  
 > If I try to book again, the system says I already have an active ride.”
 
-**Show (if time):** GCash flow → redirect → `/passenger/payment/return`.
+**Show (if time):** Yape flow → redirect → `/passenger/payment/return`.
 
 ---
 
@@ -137,8 +135,8 @@ Use this as your narration script and **shot list** when you record a screen wal
 
 **Say:**
 
-> “That’s **Pasakja**: **map booking**, **live tracking**, **realistic one-ride rules**, and **admin oversight**.  
-> For setup, **db:cleanup**, **seed**, and PayMongo test steps, see the **README**. Good luck with the capstone.”
+> “That’s **Passengers**: **map booking**, **live tracking**, **realistic one-ride rules**, and **admin oversight**.  
+> For setup, **db:cleanup**, **seed**, and Culqi test steps, see the **README**. Good luck with the capstone.”
 
 **[END]**
 
@@ -157,15 +155,15 @@ For panel presentations, open **`/defense-demo.html`** in the browser (or the ho
 | Display | 1920×1080, browser zoom 100% |
 | Pre-demo | `npm run db:cleanup` + `npm run db:seed` for clean state |
 | Audio | Quiet room; normalize levels |
-| PII | PayMongo **test** keys only |
+| PII | Culqi **test** keys only |
 | Secrets | Blur `.env` on screen |
-| Captions | Fix role names, GCash, OSRM, Leaflet |
+| Captions | Fix role names, Yape, OSRM, Leaflet |
 
 ---
 
 ## Split into three short videos
 
-1. **Running Pasakja locally** — Section 2  
+1. **Running Passengers locally** — Section 2  
 2. **Passenger: map book + live tracking + SOS** — Sections 3–6  
 3. **Driver & Admin** — Sections 7–8  
 
@@ -174,16 +172,16 @@ For panel presentations, open **`/defense-demo.html`** in the browser (or the ho
 ## YouTube description (template)
 
 ```
-Pasakja capstone walkthrough — map booking, live tracking, driver dispatch, admin tools.
+Passengers capstone walkthrough — map booking, live tracking, driver dispatch, admin tools.
 
-Live app: https://pasakja.vercel.app/
+Live app: https://passengers.vercel.app/
 Demo logins: see README or login page hints (passenger@demo.com / driver@demo.com / admin@demo.com — demo123)
 
 Chapters: Intro · Setup · Passenger book & track · SOS · Driver · Admin · Outro
 
-#Pasakja #Capstone #Socorro #Next.js #Transportation
+#Passengers #Capstone #Socorro #Next.js #Transportation
 ```
 
 ---
 
-*Aligned with Pasakja as of the latest map, booking-guard, and commission updates.*
+*Aligned with Passengers as of the latest map, booking-guard, and commission updates.*

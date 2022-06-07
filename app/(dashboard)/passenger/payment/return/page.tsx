@@ -25,7 +25,7 @@ export default function PaymentReturnPage() {
 
     async function pollStatus() {
       try {
-        const res = await fetch(`/api/paymongo/status?pi=${piId}`);
+        const res = await fetch(`/api/culqi/status?pi=${piId}`);
         const data = (await res.json()) as { paymentStatus?: string; piStatus?: string };
 
         if (data.paymentStatus === "PAID" || data.piStatus === "succeeded") {
@@ -71,7 +71,7 @@ export default function PaymentReturnPage() {
             <>
               <Loader2 className="h-12 w-12 animate-spin text-primary" />
               <p className="text-sm text-muted-foreground text-center">
-                Confirming your GCash payment. This may take a moment...
+                Confirming your Yape payment. This may take a moment...
               </p>
             </>
           )}
@@ -79,7 +79,7 @@ export default function PaymentReturnPage() {
             <>
               <CheckCircle className="h-12 w-12 text-green-500" />
               <p className="text-sm text-muted-foreground text-center">
-                Your GCash payment was received. Your ride has been booked and is waiting for a driver.
+                Your Yape payment was received. Your ride has been booked and is waiting for a driver.
               </p>
               <Button className="w-full" onClick={() => router.push("/passenger/trips")}>
                 View My Trips

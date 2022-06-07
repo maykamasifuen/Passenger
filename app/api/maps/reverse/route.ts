@@ -10,7 +10,7 @@ async function fetchNominatimAddress(lat: number, lng: number): Promise<string |
 
   const res = await fetch(url, {
     headers: {
-      "User-Agent": "pasakja-community-transport/1.0",
+      "User-Agent": "passengers-community-transport/1.0",
     },
   });
 

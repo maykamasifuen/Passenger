@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pasakja - Community Transportation Booking System",
+  title: "Passengers - Community Transportation Booking System",
   description:
     "A web-based community transportation booking and dispatching system for Socorro, Surigao del Norte.",
   keywords: ["transportation", "booking", "dispatching", "Socorro", "Surigao del Norte"],

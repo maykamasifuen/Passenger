@@ -386,19 +386,19 @@ export function MapPicker({
     if (!L) return;
 
     const anyMap = map as unknown as {
-      __pasakja_pickup?: L.Layer;
-      __pasakja_destination?: L.Layer;
-      __pasakja_straight_line?: L.Layer;
-      __pasakja_route_line?: L.Layer;
+      __passengers_pickup?: L.Layer;
+      __passengers_destination?: L.Layer;
+      __passengers_straight_line?: L.Layer;
+      __passengers_route_line?: L.Layer;
     };
 
-    if (anyMap.__pasakja_pickup) map.removeLayer(anyMap.__pasakja_pickup);
-    if (anyMap.__pasakja_destination)
-      map.removeLayer(anyMap.__pasakja_destination);
-    if (anyMap.__pasakja_straight_line)
-      map.removeLayer(anyMap.__pasakja_straight_line);
-    if (anyMap.__pasakja_route_line)
-      map.removeLayer(anyMap.__pasakja_route_line);
+    if (anyMap.__passengers_pickup) map.removeLayer(anyMap.__passengers_pickup);
+    if (anyMap.__passengers_destination)
+      map.removeLayer(anyMap.__passengers_destination);
+    if (anyMap.__passengers_straight_line)
+      map.removeLayer(anyMap.__passengers_straight_line);
+    if (anyMap.__passengers_route_line)
+      map.removeLayer(anyMap.__passengers_route_line);
 
     if (pickup) {
       const marker = L.circleMarker([pickup.lat, pickup.lng], {
@@ -408,7 +408,7 @@ export function MapPicker({
         radius: 9,
         weight: 2,
       }).addTo(map);
-      anyMap.__pasakja_pickup = marker;
+      anyMap.__passengers_pickup = marker;
     }
 
     if (destination) {
@@ -419,7 +419,7 @@ export function MapPicker({
         radius: 9,
         weight: 2,
       }).addTo(map);
-      anyMap.__pasakja_destination = marker;
+      anyMap.__passengers_destination = marker;
     }
 
     if (pickup && destination) {
@@ -430,7 +430,7 @@ export function MapPicker({
         ],
         { color: "#2563EB", weight: 3, opacity: 0.35 }
       ).addTo(map);
-      anyMap.__pasakja_straight_line = line;
+      anyMap.__passengers_straight_line = line;
 
       const controller = new AbortController();
       const run = async () => {
@@ -460,18 +460,18 @@ export function MapPicker({
     const L = leafletModuleRef.current;
     if (!L) return;
     const anyMap = map as unknown as {
-      __pasakja_route_line?: L.Layer;
+      __passengers_route_line?: L.Layer;
     };
 
-    if (anyMap.__pasakja_route_line) map.removeLayer(anyMap.__pasakja_route_line);
-    anyMap.__pasakja_route_line = undefined;
+    if (anyMap.__passengers_route_line) map.removeLayer(anyMap.__passengers_route_line);
+    anyMap.__passengers_route_line = undefined;
 
     if (route && route.length >= 2) {
       const line = L.polyline(
         route.map((p) => [p.lat, p.lng]),
         { color: "#2563EB", weight: 4, opacity: 0.85 }
       ).addTo(map);
-      anyMap.__pasakja_route_line = line;
+      anyMap.__passengers_route_line = line;
     }
   }, [route]);
 
@@ -481,12 +481,12 @@ export function MapPicker({
     const L = leafletModuleRef.current;
     if (!map || !L) return;
 
-    type AugMap = { __pasakja_drivers?: Leaflet.Layer[] };
+    type AugMap = { __passengers_drivers?: Leaflet.Layer[] };
     const am = map as unknown as AugMap;
 
     // Remove previous driver markers
-    (am.__pasakja_drivers ?? []).forEach((m) => map.removeLayer(m));
-    am.__pasakja_drivers = [];
+    (am.__passengers_drivers ?? []).forEach((m) => map.removeLayer(m));
+    am.__passengers_drivers = [];
 
     if (!driverMarkers.length) return;
 
@@ -520,7 +520,7 @@ export function MapPicker({
         .addTo(map);
 
       marker.on("click", () => onDriverSelect?.(d));
-      am.__pasakja_drivers!.push(marker);
+      am.__passengers_drivers!.push(marker);
     });
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [driverMarkers, onDriverSelect]);

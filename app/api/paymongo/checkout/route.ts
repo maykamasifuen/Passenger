@@ -1,7 +1,7 @@
 import { auth } from "@/auth";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { createPaymentIntent } from "@/lib/paymongo";
+import { createPaymentIntent } from "@/lib/culqi";
 import {
   PASSENGER_HAS_OPEN_BOOKING_MESSAGE,
   passengerOpenBookingWhere,
@@ -119,16 +119,16 @@ export async function POST(req: NextRequest) {
 
     await prisma.booking.update({
       where: { id: booking.id },
-      data: { paymongoPaymentIntentId: pi.data.id },
+      data: { culqiPaymentIntentId: pi.data.id },
     });
 
     return NextResponse.json({
-      booking: { ...booking, paymongoPaymentIntentId: pi.data.id },
+      booking: { ...booking, culqiPaymentIntentId: pi.data.id },
       clientKey: pi.data.attributes.client_key,
       paymentIntentId: pi.data.id,
     });
   } catch (error) {
-    console.error("PayMongo checkout error:", error);
+    console.error("Culqi checkout error:", error);
     return NextResponse.json(
       { error: "Failed to create payment" },
       { status: 500 },

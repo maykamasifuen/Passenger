@@ -1,14 +1,14 @@
-# Pasakja
+# Passengers
 
 **A Web-Based Community Transportation Booking & Dispatching System**
 
-A capstone project for IT graduating students at Socorro, Surigao del Norte.
+A capstone project for IT graduating students at Ica, Peru.
 
 ---
 
 ## Overview
 
-Pasakja connects **passengers**, **drivers**, and **administrators** through a centralized web platform that simplifies ride booking, dispatching, monitoring, and transportation management.
+Passengers connects **passengers**, **drivers**, and **administrators** through a centralized web platform that simplifies ride booking, dispatching, monitoring, and transportation management.
 
 ## Tech Stack
 
@@ -30,12 +30,12 @@ Pasakja connects **passengers**, **drivers**, and **administrators** through a c
   - GPS auto-pickup from device location
   - Click-to-set destination on map
   - **Road snapping** — pins snap to the nearest road via OSRM `/nearest`; clicks on mountains or areas without roads are rejected with a message
-  - **Map bounds** locked to Socorro, Surigao del Norte (cannot pan to other areas)
+  - **Map bounds** locked to Ica, Peru (cannot pan to other areas)
   - Route polyline drawn on map between pickup and destination
 - **Dynamic fare estimate** calculated server-side from route distance (OSRM) + admin-configured zone rates (base fare + per-km rate)
 - **Two payment methods:**
   - **Cash** — pay the driver after the ride
-  - **GCash** (online) — pre-pay at booking via [PayMongo](https://www.paymongo.com/) Payment Intent + GCash redirect; uses **test mode** by default (no real money)
+  - **Yape** (online) — pre-pay at booking via [Culqi](https://www.culqi.com/) Payment Intent + Yape redirect; uses **test mode** by default (no real money)
 - **Shared ride option** — toggle to share the ride with others going the same direction
 - Real-time trip status tracking
 - View trip history & rate drivers
@@ -50,7 +50,7 @@ Pasakja connects **passengers**, **drivers**, and **administrators** through a c
 - Mini-map on active trip cards with link to full navigation view
 - View earnings & trip history
 - GPS navigation guidance with route polyline
-- Payment badges showing **Cash** or **GCash** per booking
+- Payment badges showing **Cash** or **Yape** per booking
 
 ### Admin
 - Dashboard with system stats (revenue, bookings, drivers, passengers)
@@ -76,7 +76,7 @@ npm install
 
 # Copy environment variables
 cp .env.example .env
-# Edit .env with your DATABASE_URL, NEXTAUTH_SECRET, and (for GCash) PayMongo keys
+# Edit .env with your DATABASE_URL, NEXTAUTH_SECRET, and (for Yape) Culqi keys
 
 # Generate Prisma client
 npm run db:generate
@@ -106,14 +106,14 @@ After seeding, use these accounts to explore the system:
 ## Project Structure
 
 ```
-pasakja/
+Passengers/
 ├── app/
 │   ├── (auth)/          # Login & Register pages
 │   ├── (dashboard)/     # Role-based dashboards
 │   │   ├── passenger/   # Passenger portal
 │   │   ├── driver/      # Driver portal
 │   │   └── admin/       # Admin panel
-│   ├── api/             # API routes (includes `paymongo/*`, `fares/estimate`, `maps/*`)
+│   ├── api/             # API routes (includes `culqi/*`, `fares/estimate`, `maps/*`)
 │   └── page.tsx         # Landing page
 ├── components/
 │   ├── ui/              # shadcn/ui components
@@ -123,7 +123,7 @@ pasakja/
 │   └── driver/          # Driver-specific components
 ├── lib/
 │   ├── prisma.ts        # Prisma client
-│   ├── paymongo.ts      # PayMongo API helper (server-side)
+│   ├── culqi.ts      # Culqi API helper (server-side)
 │   └── auth.ts          # Auth re-exports
 ├── prisma/
 │   ├── schema.prisma    # Database schema
@@ -140,7 +140,7 @@ Key tables:
 - **User** - base user (Passenger/Driver/Admin)
 - **Passenger** - passenger profile
 - **Driver** - driver profile with vehicle details
-- **Booking** - ride booking record (`paymentMethod` CASH/ONLINE, `paymentStatus`, optional `paymongoPaymentIntentId`, `quotedFare`)
+- **Booking** - ride booking record (`paymentMethod` CASH/ONLINE, `paymentStatus`, optional `culqiPaymentIntentId`, `quotedFare`)
 - **Trip** - trip timing and distance
 - **Rating** - passenger ratings for drivers
 - **Earning** - driver earnings records
@@ -157,44 +157,44 @@ DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE?schema=public"
 NEXTAUTH_SECRET="your-secret-key"
 NEXTAUTH_URL="http://localhost:3000"
 
-# PayMongo (GCash) — from https://dashboard.paymongo.com/developers
-PAYMONGO_SECRET_KEY="sk_test_..."
-NEXT_PUBLIC_PAYMONGO_PUBLIC_KEY="pk_test_..."
+# Culqi (Yape) — from https://dashboard.culqi.com/developers
+CULQI_SECRET_KEY="sk_test_..."
+NEXT_PUBLIC_CULQI_PUBLIC_KEY="pk_test_..."
 # Optional locally: webhook signing secret if you register a webhook URL
-PAYMONGO_WEBHOOK_SECRET=""
+CULQI_WEBHOOK_SECRET=""
 ```
 
 ---
 
-## GCash payments (PayMongo)
+## Yape payments (Culqi)
 
-Online payments use **PayMongo** with **`payment_method_allowed: gcash`** only. Amounts are in **PHP** (centavos on the API; minimum charge follows PayMongo’s current rules, typically **₱20.00** minimum).
+Online payments use **Culqi** with **`payment_method_allowed: Yape`** only. Amounts are in **PHP** (centavos on the API; minimum charge follows Culqi’s current rules, typically **₱20.00** minimum).
 
 ### How the flow works
 
-1. Passenger selects **GCash**, sets pickup and destination, and sees a **server-calculated** estimated fare (`/api/maps/route` for distance, `/api/fares/estimate` for fare).
-2. **`POST /api/paymongo/checkout`** creates a booking (`paymentMethod: ONLINE`, `paymentStatus: UNPAID`) and a PayMongo **Payment Intent**, then stores `paymongoPaymentIntentId`.
-3. **`POST /api/paymongo/attach`** creates a GCash payment method, attaches it with a `return_url`, and returns the **redirect URL** to the GCash / PayMongo test checkout.
-4. After payment, the user lands on **`/passenger/payment/return`**, which polls **`GET /api/paymongo/status`** until the Payment Intent is **succeeded**, then marks the booking **PAID** (same update can arrive via webhook).
+1. Passenger selects **Yape**, sets pickup and destination, and sees a **server-calculated** estimated fare (`/api/maps/route` for distance, `/api/fares/estimate` for fare).
+2. **`POST /api/culqi/checkout`** creates a booking (`paymentMethod: ONLINE`, `paymentStatus: UNPAID`) and a Culqi **Payment Intent**, then stores `culqiPaymentIntentId`.
+3. **`POST /api/culqi/attach`** creates a Yape payment method, attaches it with a `return_url`, and returns the **redirect URL** to the Yape / Culqi test checkout.
+4. After payment, the user lands on **`/passenger/payment/return`**, which polls **`GET /api/culqi/status`** until the Payment Intent is **succeeded**, then marks the booking **PAID** (same update can arrive via webhook).
 
-### Testing in PayMongo test mode (recommended for capstone)
+### Testing in Culqi test mode (recommended for capstone)
 
-Test mode uses **`sk_test_` / `pk_test_` keys**. **No real money** leaves a GCash wallet.
+Test mode uses **`sk_test_` / `pk_test_` keys**. **No real money** leaves a Yape wallet.
 
-1. Add your PayMongo **test** keys to `.env` (see above).
+1. Add your Culqi **test** keys to `.env` (see above).
 2. Run `npm run dev` and sign in as **passenger** (e.g. `passenger@demo.com` / `demo123` after seed).
-3. Open **Book a ride**, set pickup and destination on the map, choose **GCash**, confirm the **estimated fare** appears.
-4. Click **Pay with GCash & Book** — you should be redirected to PayMongo’s **test** GCash experience and then back to **`/passenger/payment/return`**.
+3. Open **Book a ride**, set pickup and destination on the map, choose **Yape**, confirm the **estimated fare** appears.
+4. Click **Pay with Yape & Book** — you should be redirected to Culqi’s **test** Yape experience and then back to **`/passenger/payment/return`**.
 5. Verify the booking under **My trips** and that payment completed as expected.
 
-**Webhooks (optional locally):** The return page + status poll can mark a booking **PAID** without webhooks. For production-like behavior, expose your app with HTTPS (e.g. ngrok), register **`POST /api/paymongo/webhook`** in the PayMongo dashboard for **`payment.paid`**, and set **`PAYMONGO_WEBHOOK_SECRET`** to the webhook’s secret so signatures are verified.
+**Webhooks (optional locally):** The return page + status poll can mark a booking **PAID** without webhooks. For production-like behavior, expose your app with HTTPS (e.g. ngrok), register **`POST /api/culqi/webhook`** in the Culqi dashboard for **`payment.paid`**, and set **`CULQI_WEBHOOK_SECRET`** to the webhook’s secret so signatures are verified.
 
-### Testing with a real GCash account
+### Testing with a real Yape account
 
-- **Test keys (`sk_test_` / `pk_test_`):** PayMongo runs in **test mode**. Flows are simulated; you do **not** pay with real GCash balance in the way production does.
-- **Real GCash charges** require PayMongo **live mode**: **`sk_live_` / `pk_live_`**, a **fully onboarded** PayMongo merchant account (KYC / compliance as PayMongo requires), and pointing your app’s env vars to **live** keys. Transactions then use **real money** and real fees—only do this when you intentionally go live, not for routine class demos.
+- **Test keys (`sk_test_` / `pk_test_`):** Culqi runs in **test mode**. Flows are simulated; you do **not** pay with real Yape balance in the way production does.
+- **Real Yape charges** require Culqi **live mode**: **`sk_live_` / `pk_live_`**, a **fully onboarded** Culqi merchant account (KYC / compliance as Culqi requires), and pointing your app’s env vars to **live** keys. Transactions then use **real money** and real fees—only do this when you intentionally go live, not for routine class demos.
 - For a capstone demo, **stay on test keys** and document that production would switch to live keys after merchant approval.
 
 ---
 
-*Pasakja — IT Capstone Project · Socorro, Surigao del Norte*
+*Passengers — IT Capstone Project · Ica, Peru*

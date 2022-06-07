@@ -54,7 +54,7 @@ export default function LoginPage() {
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2 text-primary hover:opacity-80 transition-opacity">
             <Car className="h-8 w-8" />
-            <span className="text-2xl font-bold">Pasakja</span>
+            <span className="text-2xl font-bold">Passengers</span>
           </Link>
           <p className="text-muted-foreground mt-2 text-sm">
             Community Transportation System
@@ -64,7 +64,7 @@ export default function LoginPage() {
         <Card>
           <CardHeader>
             <CardTitle className="text-2xl">Welcome back</CardTitle>
-            <CardDescription>Sign in to your Pasakja account</CardDescription>
+            <CardDescription>Sign in to your Passengers account</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
